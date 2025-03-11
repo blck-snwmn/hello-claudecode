@@ -1,0 +1,19 @@
+{
+  "name": "example",
+  "version": "1.0.0",
+  "description": "Sample JSON data",
+  "config": {
+    "debug": false,
+    "maxRetries": 3,
+    "timeout": 30
+  },
+  "features": [
+    "display",
+    "edit",
+    "export"
+  ],
+  "metadata": {
+    "created": "2025-03-12",
+    "author": "Claude"
+  }
+}
