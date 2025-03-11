@@ -6,7 +6,7 @@
 - Test all: `go test ./...`
 - Test single: `go test ./path/to/package -run TestName`
 - Benchmark: `go test -bench=. ./...`
-- Lint: `to tool golangci-lint run`
+- Lint: `go tool golangci-lint run`
 - Format: `gofmt -s -w .`
 
 ## Code Style Guidelines
