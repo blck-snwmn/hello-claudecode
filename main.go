@@ -60,38 +60,38 @@ func displayJSON() {
 }
 
 func editJSON(keyPath, newValue string) {
-	// 埋め込みJSONの読み込み
+	// Read embedded JSON
 	data, err := content.ReadFile("data.json")
 	if err != nil {
 		fmt.Printf("Error reading embedded JSON: %v\n", err)
 		os.Exit(1)
 	}
 
-	// JSONをマップに変換
+	// Convert JSON to map
 	var jsonMap map[string]interface{}
 	if err := json.Unmarshal(data, &jsonMap); err != nil {
 		fmt.Printf("Error parsing JSON: %v\n", err)
 		os.Exit(1)
 	}
 
-	// キーパスを処理して値を変更
+	// Process key path and update value
 	if err := jsonpkg.UpdateJSONValue(jsonMap, keyPath, newValue); err != nil {
 		fmt.Printf("Error updating JSON: %v\n", err)
 		os.Exit(1)
 	}
 
-	// 変更したJSONを整形して表示
+	// Format and display the updated JSON
 	updatedJSON, err := json.MarshalIndent(jsonMap, "", "  ")
 	if err != nil {
 		fmt.Printf("Error formatting JSON: %v\n", err)
 		os.Exit(1)
 	}
 
-	// 変更後のJSONを表示
+	// Display the updated JSON
 	fmt.Println("Updated JSON:")
 	fmt.Println(string(updatedJSON))
 
-	// 変更後のJSONをファイルに保存（埋め込みファイルは変更できないため）
+	// Save the updated JSON to a file (since embedded files cannot be modified)
 	if err := os.WriteFile("updated_data.json", updatedJSON, 0644); err != nil {
 		fmt.Printf("Error writing updated JSON to file: %v\n", err)
 		os.Exit(1)

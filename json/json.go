@@ -8,7 +8,7 @@ import (
 
 // UpdateJSONValue updates a value in a JSON object by key path
 func UpdateJSONValue(jsonMap map[string]interface{}, keyPath, newValue string) error {
-	// キーパスを分解（例: "config.debug" -> ["config", "debug"]）
+	// Split the key path (e.g., "config.debug" -> ["config", "debug"])
 	if keyPath == "" {
 		return fmt.Errorf("invalid key path: empty string")
 	}
@@ -17,28 +17,28 @@ func UpdateJSONValue(jsonMap map[string]interface{}, keyPath, newValue string) e
 		return fmt.Errorf("invalid key path: %s", keyPath)
 	}
 
-	// 値を適切な型に変換
+	// Convert the value to the appropriate type
 	typedValue, err := parseValue(newValue)
 	if err != nil {
 		return err
 	}
 
-	// 再帰的に深い階層のJSONオブジェクトを更新
+	// Recursively update the nested JSON object
 	return setNestedValue(jsonMap, keys, typedValue)
 }
 
 // parseKeyPath splits a key path string into an array of keys
 func parseKeyPath(keyPath string) []string {
-	// ドット区切りのキーパスを分解
-	// 例: "config.debug" -> ["config", "debug"]
-	// TODO: 配列インデックスのサポートを追加
-	// 例: "features[0]" -> ["features", "0"]
+	// Split the dot-separated key path
+	// Example: "config.debug" -> ["config", "debug"]
+	// TODO: Add support for array indices
+	// Example: "features[0]" -> ["features", "0"]
 	return strings.Split(keyPath, ".")
 }
 
 // parseValue converts a string value to the appropriate type
 func parseValue(value string) (interface{}, error) {
-	// 値の型に基づいて適切な型に変換
+	// Convert value based on its type
 	switch value {
 	case "true":
 		return true, nil
@@ -47,14 +47,14 @@ func parseValue(value string) (interface{}, error) {
 	case "null":
 		return nil, nil
 	default:
-		// 数値の場合
+		// For numeric values
 		if i, err := strconv.Atoi(value); err == nil {
 			return i, nil
 		}
 		if f, err := strconv.ParseFloat(value, 64); err == nil {
 			return f, nil
 		}
-		// それ以外は文字列として扱う
+		// Treat everything else as a string
 		return value, nil
 	}
 }
@@ -62,7 +62,7 @@ func parseValue(value string) (interface{}, error) {
 // setNestedValue sets a nested value in a JSON object
 func setNestedValue(current map[string]interface{}, keys []string, value interface{}) error {
 	if len(keys) == 1 {
-		// 最後のキーに達したら値を設定
+		// When we reach the last key, set the value
 		current[keys[0]] = value
 		return nil
 	}
@@ -70,20 +70,20 @@ func setNestedValue(current map[string]interface{}, keys []string, value interfa
 	key := keys[0]
 	restKeys := keys[1:]
 
-	// 中間のオブジェクトを取得または作成
+	// Get or create the intermediate object
 	next, ok := current[key]
 	if !ok {
-		// キーが存在しない場合は新しいマップを作成
+		// If the key doesn't exist, create a new map
 		next = make(map[string]interface{})
 		current[key] = next
 	}
 
-	// 次のレベルのマップに変換
+	// Convert to the next level map
 	nextMap, ok := next.(map[string]interface{})
 	if !ok {
 		return fmt.Errorf("key '%s' is not an object", key)
 	}
 
-	// 残りのキーパスで再帰的に処理
+	// Process recursively with the remaining key path
 	return setNestedValue(nextMap, restKeys, value)
 }
