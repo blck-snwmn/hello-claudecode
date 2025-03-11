@@ -9,6 +9,11 @@
 - Lint: `go tool golangci-lint run`
 - Format: `gofmt -s -w .`
 
+## Project Requirements (MUST)
+- Go コードを編集した場合、常に format された状態を維持する (`gofmt -s -w .`)
+- Go コードを編集した場合、常に Lint が通っている状態を維持する (`go tool golangci-lint run`)
+- Go コードを編集した場合、常にテストが通っている状態を維持する (`go test ./...`)
+
 ## Code Style Guidelines
 - Follow Go naming conventions (CamelCase for exported, camelCase for local)
 - Use tabs for indentation
