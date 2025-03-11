@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestParseKeyPath(t *testing.T) {
+func Test_parseKeyPath(t *testing.T) {
 	tests := []struct {
 		name     string
 		keyPath  string
@@ -35,15 +35,15 @@ func TestParseKeyPath(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			result := ParseKeyPath(tt.keyPath)
+			result := parseKeyPath(tt.keyPath)
 			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("ParseKeyPath(%q) = %v, want %v", tt.keyPath, result, tt.expected)
+				t.Errorf("parseKeyPath(%q) = %v, want %v", tt.keyPath, result, tt.expected)
 			}
 		})
 	}
 }
 
-func TestParseValue(t *testing.T) {
+func Test_parseValue(t *testing.T) {
 	tests := []struct {
 		name        string
 		value       string
@@ -90,19 +90,19 @@ func TestParseValue(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			result, err := ParseValue(tt.value)
+			result, err := parseValue(tt.value)
 			if (err != nil) != tt.expectedErr {
-				t.Errorf("ParseValue(%q) error = %v, expectedErr %v", tt.value, err, tt.expectedErr)
+				t.Errorf("parseValue(%q) error = %v, expectedErr %v", tt.value, err, tt.expectedErr)
 				return
 			}
 			if !reflect.DeepEqual(result, tt.expected) {
-				t.Errorf("ParseValue(%q) = %v, want %v", tt.value, result, tt.expected)
+				t.Errorf("parseValue(%q) = %v, want %v", tt.value, result, tt.expected)
 			}
 		})
 	}
 }
 
-func TestSetNestedValue(t *testing.T) {
+func Test_setNestedValue(t *testing.T) {
 	tests := []struct {
 		name        string
 		initial     map[string]interface{}
@@ -163,13 +163,13 @@ func TestSetNestedValue(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			err := SetNestedValue(tt.initial, tt.keys, tt.value)
+			err := setNestedValue(tt.initial, tt.keys, tt.value)
 			if (err != nil) != tt.expectedErr {
-				t.Errorf("SetNestedValue() error = %v, expectedErr %v", err, tt.expectedErr)
+				t.Errorf("setNestedValue() error = %v, expectedErr %v", err, tt.expectedErr)
 				return
 			}
 			if !tt.expectedErr && !reflect.DeepEqual(tt.initial, tt.expected) {
-				t.Errorf("SetNestedValue() result = %v, want %v", tt.initial, tt.expected)
+				t.Errorf("setNestedValue() result = %v, want %v", tt.initial, tt.expected)
 			}
 		})
 	}

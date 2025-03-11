@@ -12,23 +12,23 @@ func UpdateJSONValue(jsonMap map[string]interface{}, keyPath, newValue string) e
 	if keyPath == "" {
 		return fmt.Errorf("invalid key path: empty string")
 	}
-	keys := ParseKeyPath(keyPath)
+	keys := parseKeyPath(keyPath)
 	if len(keys) == 0 {
 		return fmt.Errorf("invalid key path: %s", keyPath)
 	}
 
 	// 値を適切な型に変換
-	typedValue, err := ParseValue(newValue)
+	typedValue, err := parseValue(newValue)
 	if err != nil {
 		return err
 	}
 
 	// 再帰的に深い階層のJSONオブジェクトを更新
-	return SetNestedValue(jsonMap, keys, typedValue)
+	return setNestedValue(jsonMap, keys, typedValue)
 }
 
-// ParseKeyPath splits a key path string into an array of keys
-func ParseKeyPath(keyPath string) []string {
+// parseKeyPath splits a key path string into an array of keys
+func parseKeyPath(keyPath string) []string {
 	// ドット区切りのキーパスを分解
 	// 例: "config.debug" -> ["config", "debug"]
 	// TODO: 配列インデックスのサポートを追加
@@ -36,8 +36,8 @@ func ParseKeyPath(keyPath string) []string {
 	return strings.Split(keyPath, ".")
 }
 
-// ParseValue converts a string value to the appropriate type
-func ParseValue(value string) (interface{}, error) {
+// parseValue converts a string value to the appropriate type
+func parseValue(value string) (interface{}, error) {
 	// 値の型に基づいて適切な型に変換
 	switch value {
 	case "true":
@@ -59,8 +59,8 @@ func ParseValue(value string) (interface{}, error) {
 	}
 }
 
-// SetNestedValue sets a nested value in a JSON object
-func SetNestedValue(current map[string]interface{}, keys []string, value interface{}) error {
+// setNestedValue sets a nested value in a JSON object
+func setNestedValue(current map[string]interface{}, keys []string, value interface{}) error {
 	if len(keys) == 1 {
 		// 最後のキーに達したら値を設定
 		current[keys[0]] = value
@@ -85,5 +85,5 @@ func SetNestedValue(current map[string]interface{}, keys []string, value interfa
 	}
 
 	// 残りのキーパスで再帰的に処理
-	return SetNestedValue(nextMap, restKeys, value)
+	return setNestedValue(nextMap, restKeys, value)
 }
